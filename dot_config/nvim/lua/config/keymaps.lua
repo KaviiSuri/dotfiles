@@ -32,3 +32,8 @@ vim.keymap.set("v", "K", ":m '<-2<CR>gv=gv")
 -- Stay in the middle
 vim.keymap.set("n", "n", "nzzzv")
 vim.keymap.set("n", "N", "Nzzzv")
+
+-- Markdown
+vim.keymap.set("n", "<leader>rm", function()
+  require("render-markdown").toggle()
+end, { desc = "Toggle render-markdown" })

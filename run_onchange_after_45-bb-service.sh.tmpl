@@ -2,6 +2,11 @@
 
 set -euo pipefail
 
+# A skipped run still exits 0, which chezmoi records as done. Rendering whether
+# bb-app exists into the script changes its hash once it is installed, so the
+# next apply runs it again instead of staying skipped.
+# bb-app present: {{ or (lookPath "bb-app") (stat "{{ .chezmoi.homeDir }}/.local/bin/bb-app") | not | not }}
+
 label='com.kaviisuri.bb-app'
 domain="gui/$(id -u)"
 plist="$HOME/Library/LaunchAgents/$label.plist"

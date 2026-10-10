@@ -1,0 +1,55 @@
+#!/usr/bin/env bash
+
+# Explicit chezmoi -> omacosy handoff (see omacosy docs/adoption.md).
+#
+#   omacosy-adopt                    plan the default component set
+#   omacosy-adopt apply              apply + enable each component, in order
+#   omacosy-adopt status             lifecycle status of every component
+#   omacosy-adopt <cmd> <comp...>    pass straight through to bin/omacosy
+#
+# On a machine without an Apple Development identity
+# (OMACOSY_CODESIGN_IDENTITY), the first build of the signed helpers needs the
+# ad-hoc bootstrap opt-in; `apply --adhoc` sets it for this run only.
+
+set -euo pipefail
+
+repo="${OMACOSY_REPO:-$HOME/Code/KaviiSuri/omacosy}"
+omacosy="$repo/bin/omacosy"
+
+# Dependency order: windowing first, overview needs dwindle active, gesture
+# needs overview enabled.
+components=(aerospace workspaces dwindle themes borders bar ffm overview gesture)
+
+if [[ ! -x $omacosy ]]; then
+  echo "omacosy-adopt: no omacosy clone at $repo (chezmoi apply clones it)" >&2
+  exit 1
+fi
+
+case "${1:-plan}" in
+  plan)
+    shift $(($# > 0 ? 1 : 0))
+    exec "$omacosy" plan "${@:-${components[@]}}"
+    ;;
+  status)
+    shift
+    exec "$omacosy" status "${@:-${components[@]}}"
+    ;;
+  apply)
+    shift
+    if [[ ${1:-} == --adhoc ]]; then
+      shift
+      export OMACOSY_BAR_ADHOC_BOOTSTRAP=1
+      export OMACOSY_FFM_ADHOC_BOOTSTRAP=1
+      export OMACOSY_OVERVIEW_ADHOC_BOOTSTRAP=1
+    fi
+    for component in "${@:-${components[@]}}"; do
+      echo "==> $component"
+      "$omacosy" apply "$component"
+      "$omacosy" enable "$component"
+    done
+    "$omacosy" status "${@:-${components[@]}}"
+    ;;
+  *)
+    exec "$omacosy" "$@"
+    ;;
+esac

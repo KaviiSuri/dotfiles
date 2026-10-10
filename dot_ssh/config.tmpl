@@ -1,3 +1,13 @@
+{{ if eq .chezmoi.os "darwin" -}}
+# Added by OrbStack: 'orb' SSH host for Linux machines. Must precede any Host
+# block; a missing file is ignored.
+Include ~/.orbstack/ssh/config
+
+{{ end -}}
+# Machine-specific hosts (e.g. work) live in an unmanaged file so they never
+# reach the public dotfiles repo. A missing file is ignored.
+Include ~/.ssh/config.local
+
 # -*-mode:ssh-config-*- vim:ft=sshconfig
 
 # ~/.ssh/config
@@ -47,6 +57,13 @@ Host kavii-ai-dev
     IdentityFile ~/.ssh/id_ed25519_speechify
     ForwardAgent yes
 
+# Git hosts: no connection multiplexing. Git ops are short-lived, so a shared
+# master buys little but leaves a stale socket behind when it dies uncleanly
+# (sleep/wake, network blip) — which hangs every later push/fetch indefinitely.
+Host github.com gitlab.com bitbucket.org
+    ControlMaster no
+    ControlPath none
+
 Host *
     {{ if ne .chezmoi.os "windows" -}}
     # Accelerate connections by reusing existing connections to the same host.
@@ -60,9 +77,9 @@ Host *
     AddKeysToAgent yes
     UseKeychain yes
 
-    # Keep the connection temporarily open by sending a data every few minutes.
-    ServerAliveCountMax 6
-    ServerAliveInterval 300
+    # Detect a dead connection in ~60s (3 x 20s), not 30min (6 x 300s).
+    ServerAliveCountMax 3
+    ServerAliveInterval 20
 
     # Disable client-side roaming support for security reasons.
     # See https://www.upguard.com/blog/fixing-the-new-openssh-roaming-bug

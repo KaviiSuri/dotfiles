@@ -70,6 +70,16 @@ brew "yt-dlp"                               # Media downloader
 brew "fzf"
 brew "k9s"                                  # Kubernetes terminal UI
 
+# omacosy desktop dependencies (mirrors ~/Code/KaviiSuri/omacosy/Brewfile;
+# chezmoi owns package policy, omacosy only checks these exist).
+brew "bat"
+brew "btop"                                 # Floating TUI in the omacosy bar
+brew "eza"
+brew "jq"
+brew "zoxide"
+cask "raycast"                              # Super+Space launcher
+cask "font-jetbrains-mono-nerd-font"
+
 # cask "android-platform-tools"               # Android SDK platform-tools
 cask "amethyst"
 cask "nikitabobko/tap/aerospace"

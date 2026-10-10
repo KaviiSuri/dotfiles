@@ -1,6 +1,11 @@
 {{- $email := promptStringOnce . "email" "Default git author email (the identity for this machine's everyday work)" -}}
 {{- $name := promptStringOnce . "name" "Default git author name" -}}
 {{- $personalSshKey := promptStringOnce . "personalSshKey" "Private key in ~/.ssh that authenticates as the personal GitHub account" "id_ed25519_personal" -}}
+{{- $work := promptBoolOnce . "work" "Is this a work machine (enables the Airtable MCP)" false -}}
+{{- $airtableApiKey := "" -}}
+{{- if $work -}}
+{{-   $airtableApiKey = promptStringOnce . "airtableApiKey" "Airtable personal access token for the Airtable MCP (blank to skip)" "" -}}
+{{- end -}}
 # -*-mode:conf-toml-*- vim:ft=toml
 
 # ~/.config/chezmoi/chezmoi.toml
@@ -22,3 +27,8 @@
     # Backs the IdentityFile of the `github-personal` SSH host. The same account
     # is reached through a differently named key on each machine.
     personalSshKey = {{ $personalSshKey | quote }}
+
+    # Work-only setup: the Airtable MCP. Work SSH hosts go in ~/.ssh/config.local. The token stays in
+    # this local file; the dotfiles repo is public.
+    work = {{ $work }}
+    airtableApiKey = {{ $airtableApiKey | quote }}

@@ -26,6 +26,24 @@
       "args": [
         "duckduckgo-mcp-server"
       ]
+    },{{ if .airtableApiKey }}
+    "airtable": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "airtable-mcp-server"
+      ],
+      "env": {
+        "AIRTABLE_API_KEY": {{ .airtableApiKey | toJson }}
+      },
+      "directTools": true
+    },{{ end }}
+    "figma": {
+      "url": "https://mcp.figma.com/mcp",
+      "auth": "oauth",
+      "lifecycle": "lazy",
+      "exposeResources": true,
+      "directTools": false
     }
   }
 }

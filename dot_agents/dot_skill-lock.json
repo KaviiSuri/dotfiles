@@ -556,6 +556,43 @@
       "pluginName": "mattpocock-skills",
       "installedAt": "2026-08-05T14:42:44.869Z",
       "updatedAt": "2026-08-05T14:42:44.869Z"
+    },
+    "system-atlas": {
+      "source": "inkboard/system-atlas",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/inkboard/system-atlas.git",
+      "skillPath": "skills/system-atlas/SKILL.md",
+      "skillFolderHash": "b1b09dbb05db0f280f0be66282efa3ee9f044a62",
+      "installedAt": "2026-08-27T08:30:28.403Z",
+      "updatedAt": "2026-08-27T08:30:28.403Z"
+    },
+    "mastra": {
+      "source": "mastra-ai/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/mastra-ai/skills.git",
+      "skillPath": "skills/mastra/SKILL.md",
+      "skillFolderHash": "365bdc3fcd43eafbd5904ea2817079ac3c54324e",
+      "pluginName": "mastra-skills",
+      "installedAt": "2026-09-03T08:57:26.637Z",
+      "updatedAt": "2026-09-03T08:57:26.637Z"
+    },
+    "ai-sdk": {
+      "source": "vercel/ai",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/vercel/ai.git",
+      "skillPath": "skills/use-ai-sdk/SKILL.md",
+      "skillFolderHash": "9c7a408f9821ac144f11d7d60b77a36af3d38671",
+      "installedAt": "2026-09-03T08:57:30.136Z",
+      "updatedAt": "2026-09-03T08:57:30.136Z"
+    },
+    "show-me": {
+      "source": "humanlayer/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/humanlayer/skills.git",
+      "skillPath": "plugins/show-me/skills/show-me/SKILL.md",
+      "skillFolderHash": "362200ac2fb3c17b765049444e88de73767e6d08",
+      "installedAt": "2026-09-29T09:50:08.734Z",
+      "updatedAt": "2026-09-29T09:50:08.734Z"
     }
   },
   "dismissed": {
@@ -563,14 +600,13 @@
   },
   "lastSelectedAgents": [
     "amp",
-    "antigravity",
-    "antigravity-cli",
     "cline",
     "codex",
     "cursor",
-    "deepagents",
+    "droid",
     "gemini-cli",
     "github-copilot",
+    "kilo",
     "kimi-code-cli",
     "opencode",
     "warp",

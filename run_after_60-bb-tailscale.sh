@@ -2,6 +2,10 @@
 
 set -euo pipefail
 
+# run_after_ (every apply) rather than run_onchange_: the skip paths below exit
+# 0, and a once-only script would be recorded as done on a fresh machine where
+# Tailscale is not logged in yet. Every step is idempotent.
+
 export PATH="/opt/homebrew/bin:$HOME/.local/bin:$PATH"
 
 if ! command -v tailscale >/dev/null 2>&1; then

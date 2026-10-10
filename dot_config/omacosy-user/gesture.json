@@ -1,0 +1,7 @@
+{
+  "haptic": false,
+  "natural_swipe": true,
+  "fingers": 4,
+  "swipe_up": "\"$HOME/.local/bin/omacosy-overview\" toggle --socket \"$HOME/.local/state/omacosy/overview/control.sock\" --runtime-record \"$HOME/.local/state/omacosy/overview/runtime.tsv\"",
+  "swipe_down": "\"$HOME/.local/bin/omacosy-overview\" close --socket \"$HOME/.local/state/omacosy/overview/control.sock\" --runtime-record \"$HOME/.local/state/omacosy/overview/runtime.tsv\""
+}

@@ -6,7 +6,6 @@ font-size = 16
 font-family = FiraCodeNerdFontMono
 
 # tmux is the control plane; Ghostty should stay out of split navigation.
-macos-option-as-alt = left
 shell-integration = detect
 shell-integration-features = cursor,sudo,ssh-terminfo,ssh-env
 clipboard-read = ask
@@ -15,4 +14,4 @@ mouse-shift-capture = never
 cursor-click-to-move = true
 notify-on-command-finish = unfocused
 notify-on-command-finish-action = notify
-background-opacity-cells = true
+# background-opacity-cells = true

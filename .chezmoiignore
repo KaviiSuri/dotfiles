@@ -25,3 +25,6 @@ dot_config/windows_terminal
 
 #Ignore lunarvim packer compiled file
 dot_config/lvim/plugin/packer_compiled.lua
+
+# Repo-only test suite.
+tests

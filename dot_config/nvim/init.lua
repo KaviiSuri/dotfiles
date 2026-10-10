@@ -85,6 +85,32 @@ P.S. You can delete this when you're done too. It's your config now! :)
 --]]
 --
 
+-- Raise this process's open-file limit before any watchers start.
+-- macOS caps GUI-launched procs at a 256 soft fd limit while the hard limit
+-- is effectively unlimited, so Neovim's recursive LSP/tree watchers hit EMFILE.
+-- A process may raise its own soft limit up to the hard limit without sudo.
+pcall(function()
+  local ffi = require 'ffi'
+  ffi.cdef [[
+    typedef uint64_t rlim_t;
+    struct rlimit { rlim_t rlim_cur; rlim_t rlim_max; };
+    int getrlimit(int resource, struct rlimit *rlp);
+    int setrlimit(int resource, const struct rlimit *rlp);
+  ]]
+  local RLIMIT_NOFILE = 8 -- macOS/BSD value
+  local rl = ffi.new 'struct rlimit'
+  if ffi.C.getrlimit(RLIMIT_NOFILE, rl) == 0 then
+    local target = 10240
+    if rl.rlim_max ~= 0 and tonumber(rl.rlim_max) < target then
+      target = tonumber(rl.rlim_max)
+    end
+    if tonumber(rl.rlim_cur) < target then
+      rl.rlim_cur = target
+      ffi.C.setrlimit(RLIMIT_NOFILE, rl)
+    end
+  end
+end)
+
 -- Set <space> as the leader key
 -- See `:help mapleader`
 --  NOTE: Must happen before plugins are loaded (otherwise wrong leader will be used)

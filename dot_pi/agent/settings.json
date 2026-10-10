@@ -1,8 +1,8 @@
 {
-  "lastChangelogVersion": "0.84.2",
-  "defaultProvider": "claude-bridge",
-  "defaultModel": "claude-fable-5",
-  "defaultThinkingLevel": "high",
+  "lastChangelogVersion": "0.87.1",
+  "defaultProvider": "openai-codex",
+  "defaultModel": "gpt-5.6-sol",
+  "defaultThinkingLevel": "medium",
   "theme": "dark",
   "npmCommand": [
     "mise",
@@ -34,7 +34,8 @@
     "git:github.com/KaviiSuri/pi-extensions",
     "npm:@narumitw/pi-goal",
     "npm:pi-commandcode-provider",
-    "git:github.com/KaviiSuri/pi-claude-bridge"
+    "git:github.com/KaviiSuri/pi-claude-bridge",
+    "npm:pi-figma-remote-auth"
   ],
   "terminal": {
     "showTerminalProgress": true
