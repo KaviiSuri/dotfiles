@@ -13,12 +13,17 @@
 
 set -euo pipefail
 
+# Lifecycle validators require Python's standard-library tomllib (Python >=3.11).
+# Select explicitly: legacy ~/.tool-versions may still select Python 3.10.
+python_root=$(mise where python@3.14.0)
+export PATH="$python_root/bin:$PATH"
+
 repo="${OMACOSY_REPO:-$HOME/Code/KaviiSuri/omacosy}"
 omacosy="$repo/bin/omacosy"
 
 # Dependency order: windowing first, overview needs dwindle active, gesture
-# needs overview enabled.
-components=(aerospace workspaces dwindle themes borders bar ffm overview gesture)
+# needs overview enabled. The top bar is opt-in; keep it out of default adoption.
+components=(aerospace workspaces dwindle themes borders ffm overview gesture)
 
 if [[ ! -x $omacosy ]]; then
   echo "omacosy-adopt: no omacosy clone at $repo (chezmoi apply clones it)" >&2
@@ -41,6 +46,7 @@ case "${1:-plan}" in
       export OMACOSY_BAR_ADHOC_BOOTSTRAP=1
       export OMACOSY_FFM_ADHOC_BOOTSTRAP=1
       export OMACOSY_OVERVIEW_ADHOC_BOOTSTRAP=1
+      export OMACOSY_GESTURE_ADHOC_BOOTSTRAP=1
     fi
     for component in "${@:-${components[@]}}"; do
       echo "==> $component"

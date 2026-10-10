@@ -53,26 +53,33 @@ ensure_plugin tasks-kv 'git:https://github.com/KaviiSuri/bb-plugin-tasks.git@mai
 ensure_plugin worktree-setup 'git:https://github.com/KaviiSuri/bb-plugin-worktree-setup.git@main'
 ensure_plugin plannotator 'git:https://github.com/patleeman/bb-plugins.git@main' \
   --subdirectory packages/bb-plugin-plannotator
-ensure_plugin goal 'git:https://github.com/KaviiSuri/bb-plugin-goal.git@main'
+# Goal is temporarily disabled pending its own SDK compatibility fix.
 ensure_plugin px0 'git:https://github.com/KaviiSuri/bb-plugin-px0.git@main'
 
 # Community plugins, pinned to a compatible range rather than a moving branch.
 ensure_plugin attention 'npm:bb-plugin-attention@^0.1.0'
 ensure_plugin context-meter 'git:https://github.com/Hazihell/bb-plugin-context-meter.git@semver:^0.1.0'
 ensure_plugin web-push-notify 'git:https://github.com/MayankBansal12/bb-plugin-web-push-notify.git@semver:^0.2.0'
-ensure_plugin bb-office 'git:https://github.com/ymichael/bb-plugins.git@semver:bb-office/:^1.0.0'
-ensure_plugin gtd-sidebar 'git:https://github.com/smsunarto/bb-plugins.git@semver:gtd-sidebar/:^0.4.0'
-ensure_plugin excalidraw 'https://github.com/Diffuzmetall/bb-plugin-excalidraw'
+ensure_plugin bb-office 'git:https://github.com/ymichael/bb-plugins.git@semver:bb-office/:^1.0.0' \
+  --subdirectory plugins/bb-office
+# v0.4.2's frontend imports a backend-only SDK module and fails to build.
+# v0.4.1 is verified with the pinned BB runtime.
+ensure_plugin gtd-sidebar 'git:https://github.com/smsunarto/bb-plugins.git@gtd-sidebar/v0.4.1' \
+  --subdirectory plugins/gtd-sidebar
+# Keep the release verified with BB 0.41; v0.2.2 declares BB >=0.43.1.
+ensure_plugin excalidraw 'git:https://github.com/Diffuzmetall/bb-plugin-excalidraw.git@v0.2.1'
 ensure_plugin tokyo-night 'git:https://github.com/krehel/bb-plugin-tokyo-night.git@semver:^0.1.0'
 ensure_plugin vercel-theme 'git:https://github.com/divyesh-puri/bb-plugin-vercel-theme.git@semver:^0.1.0'
 
-for id in ask-user-question automations concurrency-limit connect custom-instructions github inline-vis keep-awake pdf-preview scheduled-send secrets side-chat t3sidebar workflows; do
-  bb plugin enable "$id" >/dev/null
+# t3sidebar is no longer bundled in BB 0.41; gtd-sidebar provides the sidebar.
+# Some bundled plugins (such as github) are opt-in installs on a fresh machine.
+for id in ask-user-question automations concurrency-limit connect custom-instructions github inline-vis keep-awake pdf-preview scheduled-send secrets side-chat workflows; do
+  ensure_plugin "$id" "builtin:$id"
 done
 
 # The custom tasks-kv plugin replaces BB's bundled Tasks plugin.
 plugins_json=$(bb plugin list --json)
-for id in tasks provider-retry pets usage usage-tracker monaco-editor plugin-api-docs plugin-api-tester; do
+for id in goal tasks provider-retry pets usage usage-tracker monaco-editor plugin-api-docs plugin-api-tester; do
   disable_if_present "$id"
 done
 

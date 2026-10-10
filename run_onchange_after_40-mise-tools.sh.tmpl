@@ -16,7 +16,7 @@ fi
 
 # Node provides npm for npm-backed tools. BB needs dependency lifecycle scripts,
 # so use npm rather than mise's embedded installer for this backend.
-mise use --global node@24 pnpm@10 terraform@1.13 bun uv
+mise use --global node@24 python@3.14.0 pnpm@10 terraform@1.13 bun uv
 mise settings set npm.shell_out=true
 
 # All user-level development applications follow mise's rolling update policy.

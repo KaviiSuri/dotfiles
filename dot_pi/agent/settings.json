@@ -7,7 +7,7 @@
   "npmCommand": [
     "mise",
     "exec",
-    "node@22.22.1",
+    "node@24",
     "--",
     "npm"
   ],
