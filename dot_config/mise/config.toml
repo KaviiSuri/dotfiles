@@ -7,11 +7,11 @@ gh = "latest"
 "github:herdrdev/herdr" = "latest"
 kubecolor = "latest"
 node = "24"
-"npm:@anthropic-ai/claude-code" = { version = "2.1.280", npm_args = "--ignore-scripts=false" }
+"npm:@anthropic-ai/claude-code" = { version = "2.1.310", npm_args = "--ignore-scripts=false" }
 "npm:@bitwarden/cli" = "latest"
-"npm:@earendil-works/pi-coding-agent" = { version = "0.87.1", npm_args = "--ignore-scripts=false" }
+"npm:@earendil-works/pi-coding-agent" = { version = "1.4.0", npm_args = "--ignore-scripts=false" }
 "npm:agent-browser" = { version = "0.26.0", npm_args = "--ignore-scripts=false" }
-"npm:bb-app" = { version = "0.41.0", npm_args = "--ignore-scripts=false" }
+"npm:bb-app" = { version = "0.47.1", npm_args = "--ignore-scripts=false" }
 opencode = "latest"
 "pipx:tmuxp" = "latest"
 pnpm = "10"

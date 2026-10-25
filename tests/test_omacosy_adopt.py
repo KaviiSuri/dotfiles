@@ -6,6 +6,7 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
+import tomllib
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -80,6 +81,21 @@ class OmacosyAdoptTest(unittest.TestCase):
 
     def test_default_status_excludes_top_bar(self):
         self.assertEqual(self.invoke("status")[0]["args"], ["status", *DEFAULT_COMPONENTS])
+
+    def test_pinned_mise_tools_match_provisioning_script(self):
+        config = tomllib.loads((ROOT / "dot_config/mise/config.toml").read_text())
+        script = (ROOT / "run_onchange_after_40-mise-tools.sh.tmpl").read_text()
+        for tool in [
+            "npm:bb-app",
+            "npm:@anthropic-ai/claude-code",
+            "npm:@earendil-works/pi-coding-agent",
+        ]:
+            with self.subTest(tool=tool):
+                version = config["tools"][tool]["version"]
+                self.assertIn(
+                    f"mise-get '{tool}[npm_args=--ignore-scripts=false]@{version}'",
+                    script,
+                )
 
     def test_pi_npm_uses_supported_node_runtime(self):
         settings = json.loads((ROOT / "dot_pi/agent/settings.json").read_text())
