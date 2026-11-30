@@ -1,5 +1,5 @@
 return {
-  'f-person/git-blame.nvim',
+  { 'f-person/git-blame.nvim', event = { 'BufReadPost', 'BufNewFile' } },
   {
     'kdheepak/lazygit.nvim',
     dependencies = {
@@ -11,6 +11,7 @@ return {
   },
   {
     'lewis6991/gitsigns.nvim',
+    event = 'VeryLazy', -- attaches to already-open buffers on load
     opts = {
       on_attach = function(bufnr)
         local gitsigns = require 'gitsigns'
@@ -66,6 +67,7 @@ return {
   },
   {
     'pwntester/octo.nvim',
+    cmd = 'Octo',
     dependencies = {
       'nvim-lua/plenary.nvim',
       'nvim-telescope/telescope.nvim',

@@ -97,11 +97,10 @@ return {
   },
   {
     "jameswolensky/marker-groups.nvim",
+    event = "VeryLazy",
     dependencies = {
       "nvim-lua/plenary.nvim", -- Required
-      "ibhagwan/fzf-lua", -- Optional: fzf-lua picker
-      "folke/snacks.nvim", -- Optional: Snacks picker
-      "nvim-telescope/telescope.nvim", -- Optional: Telescope picker
+      -- telescope (picker below) is auto-loaded by lazy.nvim on first require; fzf-lua/snacks deps dropped (unused)
       -- mini.pick is part of mini.nvim; this plugin vendors mini.nvim for tests,
       -- but you can also install mini.nvim explicitly to use mini.pick system-wide
       -- "nvim-mini/mini.nvim",
@@ -375,6 +374,7 @@ return {
   -- },
   {
     'twilwa/crawler.nvim',
+    cmd = { 'Crawl', 'CrawlJson', 'CrawlMarkdown', 'CrawlSearch' },
     dependencies = { 'nvim-lua/plenary.nvim' },
   },
   -- {

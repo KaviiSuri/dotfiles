@@ -9,8 +9,12 @@ return {
   },
 
   -- Structural editing, optional
-  'guns/vim-sexp',
-  'tpope/vim-sexp-mappings-for-regular-people',
-  'tpope/vim-repeat',
-  'tpope/vim-surround',
+  { 'guns/vim-sexp', ft = { 'clojure', 'fennel', 'scheme', 'lisp', 'janet', 'racket' } },
+  {
+    'tpope/vim-sexp-mappings-for-regular-people',
+    ft = { 'clojure', 'fennel', 'scheme', 'lisp', 'janet', 'racket' },
+    dependencies = { 'guns/vim-sexp' },
+  },
+  { 'tpope/vim-repeat', event = 'VeryLazy' },
+  { 'tpope/vim-surround', event = 'VeryLazy' },
 }

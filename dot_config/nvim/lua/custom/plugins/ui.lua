@@ -2,10 +2,9 @@ return {
   "xiyaowong/transparent.nvim",
   {
     "folke/zen-mode.nvim",
-    config = function()
-      require("zen-mode").setup({})
-      vim.keymap.set("n", "<leader>z", ":ZenMode<CR>", { desc = "Zen Mode" })
-    end,
+    cmd = "ZenMode",
+    keys = { { "<leader>z", "<cmd>ZenMode<CR>", desc = "Zen Mode" } },
+    opts = {},
   },
   {
     "vhyrro/luarocks.nvim",
@@ -30,6 +29,7 @@ return {
   -- },
   {
     "nvim-treesitter/nvim-treesitter-context",
+    event = { "BufReadPost", "BufNewFile" },
     dependencies = {
       "nvim-treesitter/nvim-treesitter",
     },

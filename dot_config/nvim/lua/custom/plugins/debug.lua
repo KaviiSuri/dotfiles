@@ -25,29 +25,25 @@ return {
     'leoluz/nvim-dap-go',
     'mfussenegger/nvim-dap-python',
   },
-  keys = function(_, keys)
-    local dap = require 'dap'
-    local dapui = require 'dapui'
-    return {
-      -- Basic debugging keymaps, feel free to change to your liking!
-      { '<leader>dc', dap.continue, desc = 'Debug: Start/Continue' },
-      { '<leader>dh', dap.step_back, desc = 'Debug: Step Back' },
-      { '<leader>dj', dap.step_into, desc = 'Debug: Step Into' },
-      { '<leader>dk', dap.step_out, desc = 'Debug: Step Out' },
-      { '<leader>dl', dap.step_over, desc = 'Debug: Step Over' },
-      { '<leader>b', dap.toggle_breakpoint, desc = 'Debug: Toggle Breakpoint' },
-      {
-        '<leader>B',
-        function()
-          dap.set_breakpoint(vim.fn.input 'Breakpoint condition: ')
-        end,
-        desc = 'Debug: Set Breakpoint',
-      },
-      -- Toggle to see last session result. Without this, you can't see session output in case of unhandled exception.
-      { '<leader>u', dapui.toggle, desc = 'Debug: See last session result.' },
-      unpack(keys),
-    }
-  end,
+  -- Keys are wrapped in functions so dap/dapui are only required when a key is pressed.
+  keys = {
+    { '<leader>dc', function() require('dap').continue() end, desc = 'Debug: Start/Continue' },
+    { '<leader>dh', function() require('dap').step_back() end, desc = 'Debug: Step Back' },
+    { '<leader>dj', function() require('dap').step_into() end, desc = 'Debug: Step Into' },
+    { '<leader>dk', function() require('dap').step_out() end, desc = 'Debug: Step Out' },
+    { '<leader>dl', function() require('dap').step_over() end, desc = 'Debug: Step Over' },
+    { '<leader>b', function() require('dap').toggle_breakpoint() end, desc = 'Debug: Toggle Breakpoint' },
+    {
+      '<leader>B',
+      function()
+        require('dap').set_breakpoint(vim.fn.input 'Breakpoint condition: ')
+      end,
+      desc = 'Debug: Set Breakpoint',
+    },
+    -- Toggle to see last session result. Without this, you can't see session output in case of unhandled exception.
+    { '<leader>u', function() require('dapui').toggle() end, desc = 'Debug: See last session result.' },
+  },
+  cmd = { 'DapContinue', 'DapToggleBreakpoint', 'DapNew' },
   config = function()
     local dap = require 'dap'
     local dapui = require 'dapui'

@@ -1,6 +1,9 @@
 return {
   {
     dir = "~/code/KaviiSuri/localreview.nvim",
+    cond = function()
+      return vim.uv.fs_stat(vim.fn.expand "~/code/KaviiSuri/localreview.nvim") ~= nil
+    end,
     opts = {
       keys = {
         annotate = "<leader>ra",

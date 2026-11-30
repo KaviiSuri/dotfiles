@@ -25,6 +25,23 @@ return {
   {
     'nvim-tree/nvim-tree.lua',
     dependencies = { 'nvim-tree/nvim-web-devicons' }, -- Optional for file icons
+    -- Load eagerly only for `nvim <dir>` (so it can hijack the directory buffer); otherwise on demand.
+    lazy = vim.fn.argc(-1) == 0 or vim.fn.isdirectory(vim.fn.argv(0)) == 0,
+    cmd = { 'NvimTreeToggle', 'NvimTreeOpen', 'NvimTreeFindFile', 'NvimTreeFocus' },
+    keys = {
+      {
+        '<leader>e',
+        function()
+          local api = require 'nvim-tree.api'
+          if vim.bo.filetype == 'NvimTree' then
+            api.tree.toggle()
+          else
+            api.tree.find_file { focus = true, open = true }
+          end
+        end,
+        desc = 'File tree',
+      },
+    },
     config = function()
       require('nvim-tree').setup {
         view = {
@@ -50,18 +67,6 @@ return {
         },
       }
 
-      local api = require 'nvim-tree.api'
-      -- Keybinding to toggle NvimTree
-      vim.keymap.set('n', '<leader>e', function()
-        if vim.bo.filetype == 'NvimTree' then
-          api.tree.toggle()
-        else
-          api.tree.find_file({
-            focus = true,
-            open = true,
-          })
-        end
-      end, { noremap = true, silent = true })
     end,
   },
   -- {
