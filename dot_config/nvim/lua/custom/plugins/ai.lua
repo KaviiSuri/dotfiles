@@ -97,7 +97,13 @@ return {
   },
   {
     "jameswolensky/marker-groups.nvim",
-    event = "VeryLazy",
+    -- On demand: its setup() eagerly probes telescope (~25ms), so don't pay that at startup.
+    keys = { { "<leader>m", desc = "+Marker groups" } },
+    cmd = {
+      "MarkerAdd", "MarkerEdit", "MarkerList", "MarkerRemove",
+      "MarkerGroupsCreate", "MarkerGroupsDelete", "MarkerGroupsList", "MarkerGroupsRename",
+      "MarkerGroupsSelect", "MarkerGroupsView", "MarkerGroupsInfo", "MarkerGroupsHealth",
+    },
     dependencies = {
       "nvim-lua/plenary.nvim", -- Required
       -- telescope (picker below) is auto-loaded by lazy.nvim on first require; fzf-lua/snacks deps dropped (unused)
@@ -106,6 +112,22 @@ return {
       -- "nvim-mini/mini.nvim",
     },
     config = function()
+      -- marker-groups still calls the deprecated vim.tbl_flatten; give it the non-deprecated equivalent.
+      vim.tbl_flatten = function(t)
+        local result = {}
+        local function flatten(tbl)
+          for i = 1, #tbl do
+            local v = tbl[i]
+            if type(v) == 'table' then
+              flatten(v)
+            elseif v then
+              result[#result + 1] = v
+            end
+          end
+        end
+        flatten(t)
+        return result
+      end
       require("marker-groups").setup({
         -- Default picker is 'vim' (built-in vim.ui)
         -- Accepted values: 'vim' | 'snacks' | 'fzf-lua' | 'mini.pick' | 'telescope'

@@ -619,7 +619,7 @@ require('lazy').setup({
           --
           -- When you move your cursor, the highlights will be cleared (the second autocommand).
           local client = vim.lsp.get_client_by_id(event.data.client_id)
-          if client and client.supports_method(vim.lsp.protocol.Methods.textDocument_documentHighlight) then
+          if client and client:supports_method(vim.lsp.protocol.Methods.textDocument_documentHighlight, event.buf) then
             local highlight_augroup = vim.api.nvim_create_augroup('kickstart-lsp-highlight', { clear = false })
             vim.api.nvim_create_autocmd({ 'CursorHold', 'CursorHoldI' }, {
               buffer = event.buf,
@@ -646,7 +646,7 @@ require('lazy').setup({
           -- code, if the language server you are using supports them
           --
           -- This may be unwanted, since they displace some of your code
-          if client and client.supports_method(vim.lsp.protocol.Methods.textDocument_inlayHint) then
+          if client and client:supports_method(vim.lsp.protocol.Methods.textDocument_inlayHint, event.buf) then
             map('<leader>th', function()
               vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled { bufnr = event.buf })
             end, '[T]oggle Inlay [H]ints')
@@ -654,56 +654,24 @@ require('lazy').setup({
         end,
       })
 
-      -- LSP servers and clients are able to communicate to each other what features they support.
-      --  By default, Neovim doesn't support everything that is in the LSP specification.
-      --  When you add nvim-cmp, luasnip, etc. Neovim now has *more* capabilities.
-      --  So, we create new capabilities with nvim cmp, and then broadcast that to the servers.
-      local capabilities = vim.lsp.protocol.make_client_capabilities()
-      capabilities = vim.tbl_deep_extend('force', capabilities, require('cmp_nvim_lsp').default_capabilities())
+      -- Advertise nvim-cmp's extra completion capabilities to every server.
+      vim.lsp.config('*', { capabilities = require('cmp_nvim_lsp').default_capabilities() })
 
-      local util = require 'lspconfig/util'
-      local function root_pattern_excludes(opt)
-        local root = opt.root
-        local exclude = opt.exclude
-
-        local function matches(path, pattern)
-          return 0 < #vim.fn.glob(util.path.join(path, pattern))
-        end
-
-        return function(startpath)
-          local m = util.search_ancestors(startpath, function(path)
-            return matches(path, root) and not matches(path, exclude)
-          end)
-          return m
+      -- Root a server at the nearest dir containing `marker`, unless that dir also has `exclude`.
+      -- Not calling on_dir means the server doesn't attach (no single-file mode).
+      local function root_excluding(marker, exclude)
+        return function(bufnr, on_dir)
+          local root = vim.fs.root(bufnr, marker)
+          if root and not vim.uv.fs_stat(vim.fs.joinpath(root, exclude)) then
+            on_dir(root)
+          end
         end
       end
-      -- Enable the following language servers
-      --  Feel free to add/remove any LSPs that you want here. They will automatically be installed.
-      --
-      --  Add any additional override configuration in the following tables. Available keys are:
-      --  - cmd (table): Override the default command used to start the server
-      --  - filetypes (table): Override the default list of associated filetypes for the server
-      --  - capabilities (table): Override fields in capabilities. Can be used to disable certain LSP features.
-      --  - settings (table): Override the default settings passed when initializing the server.
-      --        For example, to see the options for `lua_ls`, you could go to: https://luals.github.io/wiki/settings/
-      local servers = {
-        -- clangd = {},
-        -- gopls = {},
-        -- pyright = {},
-        -- rust_analyzer = {},
-        -- ... etc. See `:help lspconfig-all` for a list of all the pre-configured LSPs
-        --
-        -- Some languages (like typescript) have entire language plugins that can be useful:
-        --    https://github.com/pmizio/typescript-tools.nvim
-        --
-        -- But for many setups, the LSP (`tsserver`) will work just fine
-        -- tsserver = {},
-        --
 
+      -- Per-server overrides, merged over nvim-lspconfig's defaults via `vim.lsp.config`.
+      -- mason-lspconfig (v2) then auto-enables every installed server.
+      local servers = {
         lua_ls = {
-          -- cmd = {...},
-          -- filetypes = { ...},
-          -- capabilities = {},
           settings = {
             Lua = {
               completion = {
@@ -714,19 +682,9 @@ require('lazy').setup({
             },
           },
         },
-        ts_ls = {
-          root_dir = root_pattern_excludes {
-            root = 'package.json',
-            exclude = 'deno.json',
-          },
-          single_file_support = false,
-        },
-        denols = {
-          root_dir = root_pattern_excludes {
-            root = 'deno.json',
-            exclude = 'package.json',
-          },
-        },
+        -- Node projects get ts_ls, Deno projects get denols, never both.
+        ts_ls = { root_dir = root_excluding('package.json', 'deno.json') },
+        denols = { root_dir = root_excluding('deno.json', 'package.json') },
         tailwindcss = {
           settings = {
             tailwindCSS = {
@@ -739,27 +697,10 @@ require('lazy').setup({
             },
           },
         },
-        ['sonarlint-language-server'] = {
-          server = {
-            cmd = {
-              'sonarlint-language-server',
-              '-stdio',
-              '-analyzers',
-              vim.fn.expand '$MASON/share/sonarlint-analyzers/sonarjs.jar',
-              vim.fn.expand '$MASON/share/sonarlint-analyzers/sonarhtml.jar',
-              vim.fn.expand '$MASON/share/sonarlint-analyzers/sonartext.jar',
-              vim.fn.expand '$MASON/share/sonarlint-analyzers/sonarcfamily.jar',
-            },
-          },
-          filetypes = {
-            'javascript',
-            'javascriptreact',
-            'typescript',
-            'typescriptreact',
-            'svelte',
-          },
-        },
       }
+      for name, config in pairs(servers) do
+        vim.lsp.config(name, config)
+      end
 
       -- Ensure the servers and tools above are installed
       --  To check the current status of installed tools and/or manually install
@@ -769,26 +710,13 @@ require('lazy').setup({
       --  You can press `g?` for help in this menu.
       require('mason').setup()
 
-      -- You can add other tools here that you want Mason to install
-      -- for you, so that they are available from within Neovim.
-      local ensure_installed = vim.tbl_keys(servers or {})
+      local ensure_installed = vim.tbl_keys(servers)
       vim.list_extend(ensure_installed, {
         'stylua', -- Used to format Lua code
       })
       require('mason-tool-installer').setup { ensure_installed = ensure_installed }
 
-      require('mason-lspconfig').setup {
-        handlers = {
-          function(server_name)
-            local server = servers[server_name] or {}
-            -- This handles overriding only values explicitly passed
-            -- by the server configuration above. Useful when disabling
-            -- certain features of an LSP (for example, turning off formatting for tsserver)
-            server.capabilities = vim.tbl_deep_extend('force', {}, capabilities, server.capabilities or {})
-            require('lspconfig')[server_name].setup(server)
-          end,
-        },
-      }
+      require('mason-lspconfig').setup()
     end,
   },
 
@@ -927,19 +855,8 @@ require('lazy').setup({
     build = ':TSUpdate',
     main = 'nvim-treesitter', -- Sets main module to use for opts
     -- [[ Configure Treesitter ]] See `:help nvim-treesitter`
-    opts = {
-      ensure_installed = { 'bash', 'c', 'diff', 'html', 'lua', 'luadoc', 'markdown', 'markdown_inline', 'query', 'vim', 'vimdoc' },
-      -- Autoinstall languages that are not installed
-      auto_install = true,
-      highlight = {
-        enable = true,
-        -- Some languages depend on vim's regex highlighting system (such as Ruby) for indent rules.
-        --  If you are experiencing weird indenting issues, add the language to
-        --  the list of additional_vim_regex_highlighting and disabled languages for indent.
-        additional_vim_regex_highlighting = { 'ruby' },
-      },
-      indent = { enable = true, disable = { 'ruby' } },
-    },
+    -- On the `main` branch setup() only takes `install_dir`; parsers are installed with :TSInstall.
+    opts = {},
     -- There are additional nvim-treesitter modules that you can use to interact
     -- with nvim-treesitter. You should go explore a few and see what interests you:
     --
