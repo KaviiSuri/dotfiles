@@ -1,6 +1,6 @@
 ---
 name: chrome-cdp
-description: Interact with local Chrome browser session (only on explicit user approval after being asked to inspect, debug, or interact with a page open in Chrome)
+description: Fallback for the user's real Google Chrome (or Brave/Edge) session. Use only when the user explicitly names that browser or asks for chrome-cdp; for all other browser work use the ardia skill.
 ---
 
 # Chrome CDP

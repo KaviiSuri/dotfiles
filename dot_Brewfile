@@ -88,6 +88,7 @@ cask "font-fira-code-nerd-font"             # Fira Code Nerd Font
 cask "font-hack-nerd-font"                  # Hack Mono Nerd Font
 # cask "powershell"                           # Cross-platform shell
 # cask "alacritty"                            # Terminal Emulator
+cask "ardia", args: { adopt: true }        # Default browser for agents (`ardia browse`)
 cask "ghostty"
 cask "ngrok"
 cask "orbstack"
