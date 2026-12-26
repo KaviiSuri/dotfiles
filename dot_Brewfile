@@ -78,6 +78,7 @@ brew "eza"
 brew "jq"
 brew "zoxide"
 cask "raycast"                              # Super+Space launcher
+cask "anomaly-hex"                          # Hex: on-device voice dictation (self-updating)
 cask "font-jetbrains-mono-nerd-font"
 
 # cask "android-platform-tools"               # Android SDK platform-tools
