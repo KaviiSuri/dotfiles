@@ -55,6 +55,12 @@ ensure_plugin plannotator 'git:https://github.com/patleeman/bb-plugins.git@main'
   --subdirectory packages/bb-plugin-plannotator
 # Goal is temporarily disabled pending its own SDK compatibility fix.
 ensure_plugin px0 'git:https://github.com/KaviiSuri/bb-plugin-px0.git@main'
+ensure_plugin haze 'git:https://github.com/KaviiSuri/bb-plugin-haze.git@main'
+ensure_plugin rex 'git:https://github.com/KaviiSuri/bb-plugin-rex.git@main'
+ensure_plugin agent-inbox 'git:https://github.com/KaviiSuri/bb-plugin-inbox.git@main'
+# Private repos: git clones through the gh credential helper.
+ensure_plugin chat-sdk 'git:https://github.com/KaviiSuri/bb-plugin-chat-sdk.git@main'
+ensure_plugin sidecar 'git:https://github.com/KaviiSuri/bb-plugin-sidecar.git@main'
 
 # Community plugins, pinned to a compatible range rather than a moving branch.
 ensure_plugin attention 'npm:bb-plugin-attention@^0.1.0'
