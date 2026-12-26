@@ -23,8 +23,8 @@ mise settings set npm.shell_out=true
 # `mup` upgrades this inventory together as part of a system update.
 # bb-app, pi and Claude Code are pinned: bump the versions here deliberately.
 # An unversioned mise-get would rewrite the global pin back to latest.
-mise-get 'npm:bb-app[npm_args=--ignore-scripts=false]@0.47.1' bb bb
-mise-get 'npm:bb-app[npm_args=--ignore-scripts=false]@0.47.1' bb-app bb-app
+mise-get 'npm:bb-app[npm_args=--ignore-scripts=false]@0.52.0' bb bb
+mise-get 'npm:bb-app[npm_args=--ignore-scripts=false]@0.52.0' bb-app bb-app
 
 # Replacing the Herdr client while it owns this shell would create a protocol
 # mismatch with the live server. Install and verify the mise copy now, then let
@@ -42,10 +42,10 @@ else
   mise-get github:herdrdev/herdr herdr herdr
 fi
 
-mise-get 'npm:@earendil-works/pi-coding-agent[npm_args=--ignore-scripts=false]@1.4.0' pi pi
+mise-get 'npm:@earendil-works/pi-coding-agent[npm_args=--ignore-scripts=false]@1.12.0' pi pi
 mise-get codex
 # Claude Code comes from npm rather than mise's `claude` registry entry.
-mise-get 'npm:@anthropic-ai/claude-code[npm_args=--ignore-scripts=false]@2.1.310' claude claude
+mise-get 'npm:@anthropic-ai/claude-code[npm_args=--ignore-scripts=false]@2.1.358' claude claude
 mise-get opencode
 
 # Cross-platform developer CLIs belong to mise rather than a second global
